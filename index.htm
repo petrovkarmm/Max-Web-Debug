@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MAX WebApp Debug</title>
+
+<style>
+body{
+  font-family: monospace;
+  background:#111;
+  color:#0f0;
+  padding:20px;
+}
+
+pre{
+  white-space: pre-wrap;
+  word-break: break-word;
+  background:#000;
+  padding:15px;
+  border-radius:10px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>MAX WebApp Debug</h2>
+
+<div id="content"></div>
+
+<script>
+
+function block(title, data){
+  const el = document.createElement("pre")
+  el.innerText = title + "\n\n" + JSON.stringify(data,null,2)
+  document.getElementById("content").appendChild(el)
+}
+
+block("location", {
+  href: location.href,
+  origin: location.origin,
+  pathname: location.pathname,
+  search: location.search,
+  hash: location.hash
+})
+
+block("query params", Object.fromEntries(new URLSearchParams(location.search)))
+
+block("hash params",
+  location.hash
+    ? Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
+    : {}
+)
+
+block("navigator", navigator)
+
+block("window keys", Object.keys(window))
+
+// ловим postMessage
+window.addEventListener("message", (event)=>{
+  block("postMessage received", event.data)
+})
+
+// проверка возможных sdk
+if(window.max){
+  block("window.max", window.max)
+}
+
+if(window.MAX){
+  block("window.MAX", window.MAX)
+}
+
+if(window.Telegram){
+  block("Telegram object", window.Telegram)
+}
+
+</script>
+
+</body>
+</html>
